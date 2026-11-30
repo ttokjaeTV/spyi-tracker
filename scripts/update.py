@@ -611,6 +611,8 @@ def kr_hist_add_new(hist, divs, closes):
     2026-11-30 실측, 이 폴더 국내 3종 + QQQI 국내 3종의 최근 12회씩 전부 소수 4자리까지 일치). 직전 종가가 없으면 지어내지 않고 실패."""
     hist = dict(hist)
     for d in sorted(set(divs) - set(hist)):
+        if max(closes, default="") < d:  # 아직 그 날(또는 그 뒤) 시세가 없다 = 예정 분배일 → 직전 종가가 확정될 때까지 다음 실행으로 미룬다
+            continue
         prev = [c for c in closes if c < d]
         if not prev:
             raise RuntimeError(f"{d} 직전 거래일 종가 없음")
@@ -800,6 +802,7 @@ def selftest():
     h0 = {"20261014": ["20261014", 115.0, 0.9961]}
     h1 = kr_hist_add_new(h0, {"20261014": 115.0, "20261112": 110.0}, {"20261110": 11040, "20261111": 11015, "20261112": 10900})
     assert h1["20261112"] == ["20261112", 110.0, 0.9986] and h1["20261014"] == h0["20261014"], h1
+    assert kr_hist_add_new(h0, {"20261201": 110.0}, {"20261112": 10900}) == h0  # 시세가 아직 없는 예정 분배일은 더하지 않는다
     try:
         kr_hist_add_new(h0, {"20261112": 110.0}, {"20261112": 10900})
     except RuntimeError:
