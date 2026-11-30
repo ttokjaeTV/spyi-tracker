@@ -1,0 +1,33 @@
+name: 러너 출처 점검 (임시)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install curl_cffi requests
+      - name: 출처별 응답 확인
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          t() { c=$(curl -s -m 20 -o /tmp/o.txt -w "%{http_code}" "${@:2}"); echo "[$1] HTTP $c  $(head -c 160 /tmp/o.txt | tr '\n' ' ')"; }
+          echo "runner IP: $(curl -s -m 10 https://api.ipify.org)"
+          t funetf-ua-ref -A "$UA" -e https://www.funetf.co.kr/ "https://www.funetf.co.kr/api/public/product/view/etfdividend?itemId=KR7482730009"
+          t funetf-plain "https://www.funetf.co.kr/api/public/product/view/etfdividend?itemId=KR7482730009"
+          t naver-div -A "$UA" "https://m.stock.naver.com/front-api/stock/domestic/etf/dividendHistory/list?code=482730&page=1&pageSize=3&firstPageSize=3"
+          t naver-price -A "$UA" "https://m.stock.naver.com/api/stock/482730/price?pageSize=3&page=1"
+          python - <<'PY'
+          from curl_cffi import requests as cr
+          for n,u in [("funetf-curl_cffi","https://www.funetf.co.kr/api/public/product/view/etfdividend?itemId=KR7482730009"),
+                      ("naver-div-curl_cffi","https://m.stock.naver.com/front-api/stock/domestic/etf/dividendHistory/list?code=482730&page=1&pageSize=3&firstPageSize=3")]:
+              try:
+                  r=cr.get(u,impersonate="chrome",timeout=20,headers={"Referer":"https://www.funetf.co.kr/"})
+                  print(f"[{n}] HTTP {r.status_code} {r.text[:160]!r}")
+              except Exception as e:
+                  print(f"[{n}] ERR {e}")
+          PY
