@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "splits": [],
  "names_ko": {
   "MA": "마스터카드",
@@ -139,29 +139,29 @@
  "withholding": 0.15,
  "official": {
   "sec_yield": {
-   "value": 0.0048,
-   "asOf": "2026-10-31"
+   "value": 0.0055,
+   "asOf": "2026-11-30"
   },
   "rolling_12m": {
-   "value": 0.1184,
-   "asOf": "2026-10-31"
+   "value": 0.1251,
+   "asOf": "2026-11-30"
   },
   "dist_yield": {
-   "value": 0.1143,
-   "asOf": "2026-10-31"
+   "value": 0.1226,
+   "asOf": "2026-11-30"
   },
   "nav": {
-   "value": 50.38,
-   "asOf": "2026-11-27"
+   "value": 51.1,
+   "asOf": "2026-12-02"
   },
   "aum": {
-   "value": 12533009598,
-   "asOf": "2026-11-27"
+   "value": 12721902589,
+   "asOf": "2026-12-02"
   },
   "expense": 0.0068,
   "source": "NEOS Funds SPYI 공식 페이지",
   "url": "https://neosfunds.com/spyi/",
-  "checked": "2026-11-28"
+  "checked": "2026-12-04"
  },
  "schedule": {
   "rows": [
