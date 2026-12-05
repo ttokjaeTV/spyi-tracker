@@ -1,5 +1,6 @@
 {"note":"종목 섹터 보충표. map = 기호 → [GICS 섹터, 출처]. 출처: wikipedia-sp500 · sec-sic:SIC번호",
 "map":{
+"2223637D":["Health Care","sec-sic:3841"],
 "2677689D":["Communication Services","sec-sic:4833"],
 "2696982D":["Information Technology","sec-sic:7372"],
 "9666655D":["Energy","sec-sic:2911"],
