@@ -457,5 +457,15 @@
   "source": "NEOS 공식",
   "close": 50.53,
   "fx": 1345.0
+ },
+ {
+  "ex": "2026-12-16",
+  "record": "2026-12-16",
+  "pay": "2026-12-18",
+  "amount": 0.4866,
+  "source": "NEOS 공식",
+  "close": null,
+  "fx": null,
+  "added": "2026-12-16"
  }
 ]
